@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luméa | Cuidado & Comunidad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Paleta de colores neutros */
+        :root {
+            --color-fondo: #FBF9F6;       /* Crema suave de fondo */
+            --color-tarjeta: #FFFFFF;     /* Blanco puro para los bloques */
+            --color-primario: #4A403A;    /* Moka oscuro (texto principal y botones) */
+            --color-secundario: #E8E2DC;  /* Arena claro para separadores o fondos sutiles */
+            --color-detalles: #8C7A6B;    /* Café neutro intermedio */
+            --color-texto-suave: #6B5E56; /* Texto secundario legible */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-primario);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Banner Principal en la parte superior */
+        .banner-superior {
+            width: 100%;
+            max-width: 600px;
+            height: 280px;
+            overflow: hidden;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: 0 4px 20px rgba(74, 64, 58, 0.04);
+        }
+
+        .foto-banner {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: var(--color-secundario);
+        }
+
+        /* Encabezado Principal */
+        header {
+            text-align: center;
+            padding: 40px 20px 30px 20px;
+            width: 100%;
+            max-width: 600px;
+            box-sizing: border-box;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+        }
+
+        header .subtitulo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--color-detalles);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Contenedor principal de secciones */
+        .contenedor-principal {
+            width: 90%;
+            max-width: 600px;
+            margin-bottom: 60px;
+        }
+
+        /* Estilo general para los 4 apartados */
+        .seccion-apartado {
+            background-color: var(--color-tarjeta);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(74, 64, 58, 0.04);
+            padding: 35px 30px;
+            margin-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        .seccion-apartado h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        /* Línea decorativa sutil debajo de cada título */
+        .seccion-apartado h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 1px;
+            background-color: var(--color-detalles);
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--color-texto-suave);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        /* --- APARTADO 1: RECOMENDACIONES DE USO --- */
+        .grid-puntos-pulso {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tarjeta-pulso {
+            text-align: center;
+            background-color: #FAF8F5;
+            border-radius: 8px;
+            overflow: hidden;
+            padding-bottom: 12px;
+        }
+
+        .foto-pulso {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            background-color: var(--color-secundario);
+        }
+
+        .tarjeta-pulso span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: block;
+            margin-top: 10px;
+            color: var(--color-primario);
+        }
+
+        /* --- APARTADO 2: MANTENIMIENTO --- */
+        .lista-cuidados {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .lista-cuidados li {
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            line-height: 1.5;
+        }
+
+        .icono-cuidado {
+            margin-right: 12px;
+            color: var(--color-detalles);
+            font-size: 1.1rem;
+        }
+
+        /* --- APARTADO 4: COMUNIDAD VIP (FORMULARIO) --- */
+        .lista-vip {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+        }
+
+        .lista-vip li {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .formulario-vip {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .input-correo {
+            font-family: 'Montserrat', sans-serif;
+            padding: 14px;
+            border: 1px solid var(--color-secundario);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background-color: #FAF8F5;
+            color: var(--color-primario);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-correo:focus {
+            border-color: var(--color-detalles);
+        }
+
+        .btn-enviar {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-primario);
+            color: #FFFFFF;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--color-detalles);
+        }
+
+        #mensaje {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #556B2F;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner-superior">
+        <img src="portadaperfum.png" alt="Perfume Luméa" class="foto-banner">
+    </div>
+
+    <header>
+        <h1>Luméa</h1>
+        <div class="subtitulo">Perfumería Sólida</div>
+    </header>
+
+    <div class="contenedor-principal">
+
+        <section class="seccion-apartado">
+            <h2>Recomendaciones de Uso</h2>
+            <p>Al ser un perfume sólido, se activa con el calor de tu cuerpo. Desliza suavemente la barra sobre tu piel en los puntos de pulso para liberar la esencia gradualmente a lo largo del día.</p>
+            
+            <div class="grid-puntos-pulso">
+                <div class="tarjeta-pulso">
+                    <img src="muñeca.png" alt="Muñecas" class="foto-pulso">
+                    <span>En las muñecas</span>
+                </div>
+                <div class="tarjeta-pulso">
+                    <img src="cuello.png" alt="Cuello" class="foto-pulso">
+                    <span>Detrás de las orejas y cuello</span>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="seccion-apartado">
+            <h2>Conservación del Producto</h2>
+            <p>Para asegurar que tu perfume sólido mantenga su textura ideal y la máxima potencia de su aroma, te sugerimos seguir estos cuidados:</p>
+            
+            <ul class="lista-cuidados">
+                <li><span class="icono-cuidado">☀️</span> <span>Evita la exposición directa al sol y temperaturas extremas para prevenir que la barra se suavice de más.</span></li>
+                <li><span class="icono-cuidado">🔑</span> <span>Mantén el envase bien cerrado mientras no lo uses para proteger los aceites esenciales.</span></li>
+                <li><span class="icono-cuidado">✨</span> <span>Consérvalo en un lugar fresco y seco, ideal para llevar siempre en tu bolso o cosmetiquera.</span></li>
+            </ul>
+        </section>
+
+
+        <section class="seccion-apartado">
+            <h2>Nuestro Compromiso</h2>
+            <p>Para nosotros, la atención al cliente es lo más importante. Nos esforcemos no solo por ofrecerte un perfume sólido excepcional, sino también por acompañarte en cada paso de tu experiencia con Luméa.</p>
+            <p>Si tienes cualquier duda con tu pedido, comentarios sobre los aromas o necesitas asesoría personalizada, nuestro equipo está siempre disponible y listo para escucharte con la calidez que te mereces.</p>
+        </section>
+
+
+        <section class="seccion-apartado">
+            <h2>Comunidad VIP Luméa</h2>
+            <p>Regístrate y sé parte de nuestro círculo exclusivo. Al dejar tu correo, disfrutarás de beneficios pensados especialmente para ti:</p>
+            
+            <ul class="lista-vip">
+                <li><span class="icono-cuidado">🤎</span> Lanzamientos de nuevos aromas antes que nadie.</li>
+                <li><span class="icono-cuidado">✨</span> Ofertas y promociones exclusivas.</li>
+                <li><span class="icono-cuidado">💭</span> Participación en encuestas de retroalimentación.</li>
+            </ul>
+
+            <form id="vipForm" class="formulario-vip" onsubmit="registrarVip(event)">
+                <input 
+                    type="email" 
+                    id="correo" 
+                    class="input-correo"
+                    placeholder="Ingresa tu correo electrónico" 
+                    required>
+                
+                <button type="submit" class="btn-enviar">
+                    Formar parte de la Comunidad VIP
+                </button>
+            </form>
+
+            <div id="mensaje"></div>
+        </section>
+
+    </div>
+
+    <script>
+        function registrarVip(event) {
+            event.preventDefault();
+            const correo = document.getElementById('correo').value;
+            const mensajeDiv = document.getElementById('mensaje');
+            
+            mensajeDiv.innerHTML = "¡Te has registrado con éxito! Bienvenida a la Comunidad VIP.";
+            document.getElementById('vipForm').reset();
+        }
+    </script>
+
+</body>
+</html>
